@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folder Profissional - Desenvolvimento de Sistemas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .folder-container {
+            width: 210mm;
+            height: 297mm;
+            display: flex;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+        }
+        
+        .front, .back {
+            width: 50%;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .front {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .back {
+            background: white;
+            color: #0f172a;
+        }
+        
+        .accent-bar {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, #3b82f6, #06b6d4);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        .badge {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            border-radius: 20px;
+            padding: 6px 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .main-title {
+            margin: 20px 0 15px;
+        }
+        
+        .main-title h1 {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .main-title h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            max-width: 90%;
+        }
+        
+        .professional-image {
+            flex-grow: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: #94a3b8;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .image-placeholder i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #3b82f6;
+        }
+        
+        .image-placeholder p {
+            font-size: 14px;
+            max-width: 80%;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+        
+        .feature i {
+            color: #06b6d4;
+            font-size: 16px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 25px 0 15px;
+            color: #0f172a;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            border-radius: 3px;
+        }
+        
+        .tech-stack {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .tech-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .tech-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+        }
+        
+        .benefit i {
+            color: #10b981;
+            font-size: 18px;
+        }
+        
+        .benefit-text {
+            font-size: 14px;
+        }
+        
+        .contact-box {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        
+        .contact-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+        
+        .contact-item i {
+            color: #06b6d4;
+            width: 20px;
+        }
+        
+        .qr-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .qr-code {
+            width: 100px;
+            height: 100px;
+            background: #1e293b;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            border: 1px solid #334155;
+        }
+        
+        .qr-text {
+            font-size: 12px;
+            text-align: center;
+            color: #cbd5e1;
+        }
+        
+        .cta-button {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        .real-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .folder-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="folder-container">
+        <!-- FRENTE DO FOLDER -->
+        <div class="front">
+            <div class="accent-bar"></div>
+            
+            <div class="header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="logo-text">
+                        TECNOLOGIA<br>EDUCAÇÃO
+                    </div>
+                </div>
+                <div class="badge">
+                    SUBSEQUENTE
+                </div>
+            </div>
+            
+            <div class="main-title">
+                <h1>CURSO TÉCNICO</h1>
+                <h2>DESENVOLVIMENTO DE SISTEMAS</h2>
+            </div>
+            
+            <p class="subtitle">Para profissionais que buscam transformar conhecimento em carreira de sucesso na área de tecnologia.</p>
+            
+            <div class="professional-image">
+                <!-- Substitua pelo link da imagem real -->
+                <!-- <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Equipe de desenvolvedores trabalhando" class="real-image"> -->
+                
+                <div class="image-placeholder">
+                    <i class="fas fa-users"></i>
+                    <p>IMAGEM: Equipe de desenvolvedores trabalhando em projeto de tecnologia</p>
+                    <p style="margin-top: 10px; font-size: 12px;">Link sugerido: https://images.unsplash.com/photo-1522202176988-66273c2fd55f</p>
+                </div>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-bolt"></i>
+                    <span>Formação em 18 meses</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Alta empregabilidade</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-certificate"></i>
+                    <span>Certificado reconhecido</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Foco no mercado</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- VERSO DO FOLDER -->
+        <div class="back">
+            <div class="accent-bar"></div>
+            
+            <h3 class="section-title">TECNOLOGIAS E FERRAMENTAS</h3>
+            
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <div class="tech-name">JavaScript & TypeScript</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <div class="tech-name">Python & Django</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="tech-name">SQL & NoSQL</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <div class="tech-name">React & React Native</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fab fa-aws"></i>
+                    </div>
+                    <div class="tech-name">Cloud & DevOps</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="tech-name">Mobile Development</div>
+                </div>
+            </div>
+            
+            <h3 class="section-title">VANTAGENS DO CURSO</h3>
+            
+            <div class="benefits">
+                <div class="benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="benefit-text">Professores com experiência de mercado</div>
+                </div>
+                <div class="benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="benefit-text">Infraestrutura de laboratórios modernos</div>
+                </div>
+                <div class="benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="benefit-text">Metodologia prática e projetos reais</div>
+                </div>
+                <div class="benefit">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="benefit-text">Parcerias com empresas de tecnologia</div>
+                </div>
+            </div>
+            
+            <div class="professional-image" style="height: 150px; flex-grow: 0; margin: 15px 0;">
+                <!-- Substitua pelo link da imagem real -->
+                <!-- <img src="https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Código de programação" class="real-image"> -->
+                
+                <div class="image-placeholder">
+                    <i class="fas fa-code"></i>
+                    <p>IMAGEM: Tela com código de programação</p>
+                    <p style="margin-top: 10px; font-size: 12px;">Link sugerido: https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg</p>
+                </div>
+            </div>
+            
+            <div class="contact-box">
+                <div class="contact-title">INSCRIÇÕES ABERTAS</div>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="far fa-calendar-alt"></i>
+                        <span>Início: Março 2024</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="far fa-clock"></i>
+                        <span>Manhã, Tarde e Noite</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>(11) 3456-7890</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <span>www.teceducacao.com.br</span>
+                    </div>
+                </div>
+                
+                <div class="qr-container">
+                    <div class="qr-code">
+                        <i class="fas fa-qrcode fa-2x"></i>
+                    </div>
+                    <div class="qr-text">Escaneie para mais informações</div>
+                </div>
+                
+                <a href="#" class="cta-button">
+                    FAÇA SUA INSCRIÇÃO AGORA
+                </a>
+            </div>
+            
+            <div class="footer">
+                <p>Vagas limitadas | Reconhecido pelo MEC | Prepare-se para o futuro da tecnologia</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Script para substituir os placeholders por imagens reais quando disponível
+        document.addEventListener('DOMContentLoaded', function() {
+            // URLs de imagens reais de serviços gratuitos
+            const imageUrls = {
+                team: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
+                code: 'https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'
+            };
+            
+            // Função para carregar imagens reais
+            function loadRealImages() {
+                const frontImage = document.querySelector('.front .professional-image');
+                const backImage = document.querySelector('.back .professional-image');
+                
+                // Criar e adicionar imagem real na frente
+                const img1 = new Image();
+                img1.src = imageUrls.team;
+                img1.alt = "Equipe de desenvolvedores trabalhando";
+                img1.className = "real-image";
+                img1.onload = function() {
+                    frontImage.querySelector('.image-placeholder').style.display = 'none';
+                    frontImage.appendChild(img1);
+                };
+                
+                // Criar e adicionar imagem real no verso
+                const img2 = new Image();
+                img2.src = imageUrls.code;
+                img2.alt = "Código de programação";
+                img2.className = "real-image";
+                img2.onload = function() {
+                    backImage.querySelector('.image-placeholder').style.display = 'none';
+                    backImage.appendChild(img2);
+                };
+            }
+            
+            // Carregar imagens (comente esta linha se quiser manter os placeholders)
+            loadRealImages();
+        });
+    </script>
+</body>
+</html>
